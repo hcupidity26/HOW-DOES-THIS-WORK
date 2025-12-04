@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>gift received</title>
+  <style>
+
+    @keyframes zoomIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+    body {
+      display: flex;
+      justify-content: center;   /* centers horizontally */
+      align-items: center;       /* centers vertically */
+      height: 100vh;             /* full screen height */
+      background: #f5f5f5;
+ 
+      font-family: "Poppins", sans-serif;
+    }
+
+    .bunny {
+      display: flex;
+      flex-direction: column;    /* stacks p and img vertically */
+      align-items: center;       /* center horizontally inside */
+      text-align: center;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-width: 5cm;
+      animation: zoomIn 0.6s ease forwards;
+    }
+
+   
+    .bunny p {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .bunny img {
+      width: 200px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .bunny img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="bunny">
+    <p>Click on the gift to open it.</p> 
+    <a href="main2.html">
+      <img src="assets/pixelins.gif" alt="gift" class="toy" title="what could be inside?">
+    </a>
+  </div>
+</body>
+</html>

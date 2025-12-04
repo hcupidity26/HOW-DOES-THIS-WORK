@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Cake</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #fff0f5;
+      flex-direction: column;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .cake {
+      position: relative;
+      width: 300px;
+      height: 100px;
+      background: #ffb6c1;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .layer2 {
+      position: relative;
+      width: 400px;
+      height: 120px;
+      background: #ffb6c1;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .plate {
+        position: relative;
+        width: 400px;
+        height:10px;
+        background: rgb(255, 255, 255);
+        border-radius: 10px;
+    }
+
+    .lowerPlate {
+        position: relative;
+        width: 380px;
+        height:10px;
+        background: rgb(255, 255, 255);
+        border-radius: 10px;
+    }
+    .frosting {
+      position: absolute;
+      top: -25px;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: #ffc0cb;
+      border-radius: 20px;
+      z-index: 1;
+    }
+
+    /* Candles container */
+    .candles {
+      display: flex;
+      justify-content: space-evenly;
+      position: absolute;
+      top: -70px;
+      width: 100%;
+    }
+
+    .candle {
+      position: relative;
+      width: 15px;
+      height: 60px;
+      background: #fff28c;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Flame */
+    .flame {
+      width: 15px;
+      height: 25px;
+      background: radial-gradient(ellipse at center, #ffcc00 0%, #ff6600 70%, transparent 80%);
+      border-radius: 50%;
+      position: absolute;
+      top: -25px;
+      left: 0;
+      animation: flicker 0.2s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1) translateY(0); opacity: 1; }
+      to { transform: scale(1.2) translateY(-2px); opacity: 0.9; }
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d63384;
+      text-align: center;
+    }
+    
+    .letter {
+        position: absolute;
+        right: 250px;
+        bottom: auto;
+        left: 430px;
+        z-index: 10;
+        top: 420px;
+        
+    }
+
+    .letter img {
+        height: 50px;
+        width: 75px;
+        
+        transform: rotate(-20deg);
+    }
+  </style>
+</head>
+<body>
+
+    <audio controls autoplay volume="0.5" hidden>
+        <source src="assets/happy birthday.mp3" type="audio/mpeg">
+    </audio>
+    
+  <div class="cake">
+    <div class="frosting"></div>
+    <div class="candles">
+      <div class="candle" id="candle1"><div class="flame"></div></div>
+      <div class="candle" id="candle2"><div class="flame"></div></div>
+      <div class="candle" id="candle3"><div class="flame"></div></div>
+      <div class="candle" id="candle4"><div class="flame"></div></div>
+      <div class="candle" id="candle5"><div class="flame"></div></div>
+    </div>
+  </div>
+
+  <div class="layer2">
+  </div>
+
+  <div class="plate"></div>
+  <div class="lowerPlate"></div>
+
+  
+
+  <p class="message" id="message">Click a candle to blow it out 🎂</p>
+
+
+  <div class="letter">
+    <a href="letter.html"><img src="assets/letter.jpg"></a>
+  </div>
+
+
+  <audio id="blowSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e26ed7c6c.mp3?filename=blow-into-bottle-7041.mp3"></audio>
+
+  
+
+  <script>
+  
+
+    const blowSound = document.getElementById("blowSound");
+    const message = document.getElementById("message");
+
+    const candles = document.querySelectorAll(".candle");
+
+    candles.forEach((candle, index) => {
+      candle.addEventListener("click", () => {
+        const flame = candle.querySelector(".flame");
+        if (flame && flame.style.display !== "none") {
+          // play sound
+          blowSound.currentTime = 0;
+          blowSound.play();
+
+          // hide the flame
+          flame.style.display = "none";
+
+          message.textContent = `You blew out candle #${index + 1}! 🕯️`;
+
+          // Check if all candles are blown out
+          const allOut = [...document.querySelectorAll(".flame")].every(f => f.style.display === "none");
+          if (allOut) {
+            message.textContent = "🎉 Happy birthday, my dearest Kirsten! <3 🎉";
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

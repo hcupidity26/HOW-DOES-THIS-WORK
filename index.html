@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Door Interaction</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #000000;
+        font-family: sans-serif;
+      }
+
+   
+
+      .whos-there {
+        display: none; /* hidden at first */
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        background: white;
+        text-align: center;
+      }
+
+      input {
+        margin: 10px 0;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        padding: 8px 15px;
+        border: none;
+        background-color: #222;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #555;
+      }
+
+      #passwordStep {
+        display: none; /* hidden until first step complete */
+      }
+    </style>
+  </head>
+
+  <audio controls autoplay hidden>
+    <source src="assets/doorbell.mp3">
+  </audio>
+  <body>
+    <div class="door">
+      <img
+        src="assets/Door opening animation with sound (From Resident Evil) _ Animazione apertura porta.jpg"
+        id="doorImg"
+        alt="door"
+      />
+    </div>
+
+    <div class="whos-there" id="firstStep">
+      <p>Type "who's there?"</p>
+      <input type="text" id="whoInput" placeholder='Type here...' required />
+      <button id="whoBtn">Submit</button>
+      <p id="whoMessage"></p>
+    </div>
+
+    <div class="whos-there" id="passwordStep">
+      <p>A gift for you is here, but what's the password first?</p>
+      <input type="password" id="passwordInput"  placeholder="Enter password..." required/>
+      <button id="passwordBtn">Submit</button>
+      <p id="passMessage"></p>
+    </div>
+
+    <script>
+      const doorImg = document.getElementById("doorImg");
+      const firstStep = document.getElementById("firstStep");
+      const passwordStep = document.getElementById("passwordStep");
+
+      // When the door is clicked, show the first textbox
+      doorImg.addEventListener("click", () => {
+        firstStep.style.display = "flex";
+      });
+
+      // Step 1: Check for "who's there?"
+      document.getElementById("whoBtn").addEventListener("click", () => {
+        const whoInput = document
+          .getElementById("whoInput")
+          .value.trim()
+          .toLowerCase();
+        const whoMessage = document.getElementById("whoMessage");
+
+        if (whoInput === "who's there?" || whoInput === "whos there?") {
+          whoMessage.textContent = "✅ Correct!";
+          whoMessage.style.color = "green";
+
+          // Hide step 1, show password step
+          firstStep.style.display = "none";
+          passwordStep.style.display = "flex";
+        } else {
+          whoMessage.textContent = "❌ Try typing exactly: who's there?";
+          whoMessage.style.color = "red";
+        }
+      });
+
+      // Step 2: Check password and redirect
+      document.getElementById("passwordBtn").addEventListener("click", () => {
+        const password = document.getElementById("passwordInput").value.trim();
+        const passMessage = document.getElementById("passMessage");
+        const correctPassword = "120506";
+
+        if (password === correctPassword) {
+          window.location.href = "main.html"; // redirect
+        } else {
+          passMessage.textContent = "❌ Wrong password!";
+          passMessage.style.color = "red";
+        }
+      });
+    </script>
+  </body>
+</html>
